@@ -1,0 +1,14 @@
+FOB USD = SUM('gold fact_exportacion'[valor_fob_usd])
+FOB MM = DIVIDE([FOB USD], 1000000)
+Kilos netos = SUM('gold fact_exportacion'[kilos_netos])
+USD por kilo = DIVIDE([FOB USD], [Kilos netos])
+FOB año anterior = CALCULATE([FOB USD], SAMEPERIODLASTYEAR... (no: usar anio)
+FOB AA = VAR a = MAX('gold dim_fecha'[anio]) RETURN CALCULATE([FOB USD], REMOVEFILTERS('gold dim_fecha'), 'gold dim_fecha'[anio] = a - 1)
+Variación % = DIVIDE([FOB USD] - [FOB AA], [FOB AA])
+Pronóstico MM = DIVIDE(SUM('gold fact_pronostico'[pronostico_usd]), 1e6)
+Real MM = DIVIDE(SUM('gold fact_pronostico'[valor_real_usd]), 1e6)
+Lím inf MM / Lím sup MM
+Países segmento = COUNTROWS('gold fact_segmento_pais')
+Productos alerta alta = CALCULATE(COUNTROWS('gold fact_riesgo_producto'), 'gold fact_riesgo_producto'[nivel_riesgo] = "Alto")
+Valor métrica = SUM('gold fact_metrica_modelo'[valor])
+Páginas: 1 Resumen ejecutivo, 2 Productos y destinos, 3 Logística (depto/medio/aduana), 4 Pronóstico D1, 5 Segmentos D2, 6 Alertas D3.

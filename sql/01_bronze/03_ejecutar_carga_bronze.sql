@@ -1,0 +1,1 @@
+EXEC DW_ExportacionesBO.bronze.usp_cargar_bronze;

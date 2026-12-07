@@ -1,0 +1,1 @@
+EXEC DW_ExportacionesBO.gold.usp_cargar_gold;
